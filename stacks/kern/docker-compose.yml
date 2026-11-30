@@ -1194,7 +1194,7 @@ services:
 
   og-notificaties:
     <<: *og
-    image: ghcr.io/oneground/notificaties-api:1.0.185
+    image: ghcr.io/oneground/notificaties-api:1.0.196
     environment:
       <<: *og-env
       ConnectionStrings__UserConnectionString: Host=db;Port=5432;Database=og_nrc;Username=oneground_user;Password=${OG_DB_USER_PASSWORD}
@@ -1208,7 +1208,7 @@ services:
 
   og-notificaties-listener:
     <<: *og
-    image: ghcr.io/oneground/notificaties-listener:1.0.185
+    image: ghcr.io/oneground/notificaties-listener:1.0.196
     environment:
       <<: *og-env
       ConnectionStrings__UserConnectionString: Host=db;Port=5432;Database=og_nrc;Username=oneground_user;Password=${OG_DB_USER_PASSWORD}
