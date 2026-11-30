@@ -43,6 +43,55 @@ APIS = {
     "og-zgw": ("ZGW-API's in OneGround: Zaken 1.5, Catalogi 1.3, Documenten 1.7, Besluiten 1.0, Autorisaties 1.1, Notificaties 1.0", None),
 }
 
+# Specificaties in het VNG API Lab (portaal), per API-id hierboven: (label, pad in het portaal). De versie in het pad is
+# de nieuwste die het lab van die API heeft; pas aan als het lab een nieuwere toevoegt.
+LAB = "https://vng-api-lab.netlify.app"
+_spec = lambda f: "/?url=/docs/bundled/apis_rest_" + f.replace("/", "_") + ".yaml"
+LAB_SPECS = {
+    "zaken": _spec("zgw-zaken/v1.6.0"), "catalogi": _spec("zgw-catalogi/v1.3.2"), "documenten": _spec("zgw-documenten/v1.6.0"),
+    "notificaties": _spec("zgw-notificaties/v1.0.0"), "klantinteracties": _spec("openklant-klantinteracties/v0.9.1"),
+    "objecten": _spec("openobject-objecten/v2.8.0"), "brp": _spec("haalcentraal-brp-personen/v2.7.0"),
+    "vtb-verzoeken": _spec("openvtb-verzoeken/v0.2.0"), "vtb-taken": _spec("openvtb-taken/v0.2.0"),
+    "vtb-berichten": _spec("openvtb-berichten/v0.2.0"), "producttypen": _spec("openproduct-producttypen/v1.7.0"),
+    "producten": _spec("openproduct-producten/v1.7.0"),
+    # MijnServices (lab-voorstellen): servicebeschrijving met links naar de spec
+    "mijnzaken": "/?doc=services/mijnzaken.md", "mijntaken": "/?doc=services/mijntaken.md",
+    "mijnproducten": "/?doc=services/mijnproducten.md", "mijnagenda": "/?doc=services/mijnagenda.md",
+    "mijngesprekken": "/?doc=services/mijngesprekken.md", "jsoncommit": "/?file=patterns/json-commit/next.yaml",
+}
+LAB_NAMEN = {"mijnzaken": "MijnZaken", "mijntaken": "MijnTaken", "mijnproducten": "MijnProducten", "mijnagenda": "MijnAgenda",
+             "mijngesprekken": "MijnGesprekken", "jsoncommit": "JSON Commit-patroon"}
+# API-ids die in het lab onder meer dan één pagina vallen
+LAB_ALIAS = {"lab": ["mijnzaken", "mijntaken"], "cloudevents": ["jsoncommit"],
+             "og-zgw": ["zaken", "catalogi", "documenten", "notificaties"]}
+
+
+def lab_url(a):
+    return LAB + LAB_SPECS[a] if a in LAB_SPECS else None
+
+
+def lab_links(ids):
+    """Links naar het VNG API Lab voor een lijst API-ids (aliassen uitgevouwen, dubbelen eruit)."""
+    out = []
+    for a in ids:
+        for x in LAB_ALIAS.get(a, [a]):
+            if x in LAB_SPECS and all(x != y["id"] for y in out):
+                out.append({"id": x, "naam": LAB_NAMEN.get(x) or APIS[x][0], "url": lab_url(x)})
+    return out
+
+
+def api_naam(a, versie=None):
+    """API-naam als HTML; met link naar de specificatie in het VNG API Lab als die er is."""
+    e = html.escape
+    tekst = e(APIS[a][0]) + (" " + e(versie) if versie else "")
+    links = lab_links([a])
+    if a in LAB_SPECS:
+        return f'<a href="{e(lab_url(a))}" title="Specificatie in het VNG API Lab">{tekst}</a>'
+    if links:
+        return tekst + " <small>(lab: " + ", ".join(f'<a href="{e(l["url"])}">{e(l["naam"])}</a>' for l in links) + ")</small>"
+    return tekst
+
+
 C = lambda **kw: kw  # leesbaarheid
 STACKS = [
     {"id": "registers", "naam": "Gedeelde basis: registers en formulieren", "profiel": None,
@@ -149,31 +198,31 @@ STACKS = [
 # Elke rij is een functie; de opties zijn alternatieven voor elkaar. "nodig" zegt welke andere functies een
 # onderdeel gebruikt; de status van zo'n koppeling komt uit KOPPELINGEN (wat in deze DemoStack is vastgesteld).
 ROLLEN = [
-    {"id": "portaal", "naam": "Inwonerportaal", "wie": "Inwoner", "opties": [
+    {"id": "portaal", "naam": "Inwonerportaal", "wie": "Inwoner", "lab": ["mijnzaken", "mijntaken", "mijnproducten", "mijnagenda"], "opties": [
         {"id": "oip", "naam": "Open Inwoner", "maker": "Maykin / Dimpact", "profiel": "oip", "nodig": ["zaakregister", "taken", "klantregister", "producten"]},
         {"id": "nlportal", "naam": "NL Portal", "maker": "Ritense", "profiel": "nlportal", "nodig": ["zaakregister", "taken"]},
         {"id": "mijnoverheid", "naam": "MijnOverheid-demo", "maker": "VNG API Lab", "profiel": "mijnoverheid", "nodig": ["zaakregister", "taken"]}]},
-    {"id": "formulieren", "naam": "Formulieren", "wie": "Inwoner", "opties": [
+    {"id": "formulieren", "naam": "Formulieren", "wie": "Inwoner", "lab": ["zaken", "documenten", "objecten"], "opties": [
         {"id": "openforms", "naam": "Open Formulieren", "maker": "Maykin", "profiel": None, "nodig": ["zaakregister"]}]},
-    {"id": "chat", "naam": "Chatten over een zaak", "wie": "Inwoner", "opties": [
+    {"id": "chat", "naam": "Chatten over een zaak", "wie": "Inwoner", "lab": ["mijngesprekken", "jsoncommit"], "opties": [
         {"id": "zaakchat", "naam": "ZaakChat", "maker": "experiment", "profiel": "zaakchat", "nodig": ["zaakregister"]}]},
-    {"id": "kcc", "naam": "Klantcontact (KCC)", "wie": "Medewerker", "opties": [
+    {"id": "kcc", "naam": "Klantcontact (KCC)", "wie": "Medewerker", "lab": ["klantinteracties", "zaken", "brp"], "opties": [
         {"id": "kiss", "naam": "KISS", "maker": "Dimpact / Icatt", "profiel": "kcc", "nodig": ["zaakregister", "klantregister"]}]},
-    {"id": "afhandeling", "naam": "Zaken afhandelen", "wie": "Medewerker", "opties": [
+    {"id": "afhandeling", "naam": "Zaken afhandelen", "wie": "Medewerker", "lab": ["zaken", "catalogi", "documenten", "notificaties"], "opties": [
         {"id": "zac", "naam": "ZAC", "maker": "Dimpact", "profiel": "zac", "nodig": ["zaakregister", "klantregister"]},
         {"id": "gzac", "naam": "GZAC (Valtimo)", "maker": "Ritense", "profiel": "gzac", "nodig": ["zaakregister", "taken"]}]},
-    {"id": "klantbeeld", "naam": "Klantbeeld over bronnen heen", "wie": "Medewerker", "opties": [
+    {"id": "klantbeeld", "naam": "Klantbeeld over bronnen heen", "wie": "Medewerker", "lab": ["klantinteracties", "zaken"], "opties": [
         {"id": "iko", "naam": "IKO", "maker": "Ritense", "profiel": "iko", "nodig": ["zaakregister", "klantregister"]}]},
-    {"id": "zaakregister", "naam": "Zaakregister (ZGW)", "wie": "Register", "opties": [
+    {"id": "zaakregister", "naam": "Zaakregister (ZGW)", "wie": "Register", "lab": ["zaken", "catalogi", "documenten"], "opties": [
         {"id": "openzaak", "naam": "Open Zaak", "maker": "Maykin / Dimpact", "profiel": None, "nodig": []},
         {"id": "oneground", "naam": "OneGround", "maker": "Visma Roxit", "profiel": "oneground", "nodig": []},
         {"id": "openregister", "naam": "OpenRegister + Dossiq", "maker": "Conduction (Nextcloud)", "profiel": "openregister", "nodig": []}]},
-    {"id": "taken", "naam": "Taken en berichten voor de inwoner", "wie": "Register", "opties": [
+    {"id": "taken", "naam": "Taken en berichten voor de inwoner", "wie": "Register", "lab": ["vtb-taken", "vtb-berichten", "vtb-verzoeken", "objecten"], "opties": [
         {"id": "taakv2", "naam": "Objecten (TaakV2)", "maker": "Maykin", "profiel": None, "nodig": []},
         {"id": "openvtb", "naam": "Open VTB", "maker": "Maykin", "profiel": "openvtb", "nodig": []}]},
-    {"id": "producten", "naam": "Producten en vergunningen", "wie": "Register", "opties": [
+    {"id": "producten", "naam": "Producten en vergunningen", "wie": "Register", "lab": ["producttypen", "producten"], "opties": [
         {"id": "openproduct", "naam": "Open Product", "maker": "Maykin", "profiel": "openproduct", "nodig": []}]},
-    {"id": "klantregister", "naam": "Klantgegevens en contactmomenten", "wie": "Register", "opties": [
+    {"id": "klantregister", "naam": "Klantgegevens en contactmomenten", "wie": "Register", "lab": ["klantinteracties"], "opties": [
         {"id": "openklant", "naam": "Open Klant", "maker": "Maykin", "profiel": None, "nodig": []}]},
 ]
 # Voorbeeldstacks: per functie het gekozen onderdeel (None = deze stack heeft er geen)
@@ -226,7 +275,8 @@ KOPPELINGEN = [
 
 
 def render_samenstellen():
-    data = {"rollen": ROLLEN, "voorbeelden": VOORBEELDEN, "actief": sorted(ACTIVE),
+    rollen = [{**r, "lab": lab_links(r.get("lab", []))} for r in ROLLEN]
+    data = {"rollen": rollen, "voorbeelden": VOORBEELDEN, "actief": sorted(ACTIVE),
             "koppelingen": [{"van": a, "naar": b, "status": st, "uitleg": u} for a, b, st, u in KOPPELINGEN]}
     js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     return f'<div id="samenstellen" class="samenstellen"></div><script type="application/json" id="samenstellen-data">{js}</script>'
@@ -321,10 +371,10 @@ def render(stacks):
             status = '<span class="state ok">Altijd aan</span>'
         rows = []
         for c in st["componenten"]:
-            biedt = ", ".join(f'{e(a["naam"])}{" " + e(a["versie"]) if a["versie"] else ""}' for a in c["biedt"]) or "-"
-            gebruikt = ", ".join(e(a["naam"]) for a in c["gebruikt"]) or "-"
+            biedt = ", ".join(api_naam(a["id"], a["versie"]) for a in c["biedt"]) or "-"
+            gebruikt = ", ".join(api_naam(a["id"]) for a in c["gebruikt"]) or "-"
             if c["kan_gebruiken"]:
-                gebruikt += '<br><small>Kan via plugins: ' + ", ".join(e(a["naam"]) for a in c["kan_gebruiken"]) + "</small>"
+                gebruikt += '<br><small>Kan via plugins: ' + ", ".join(api_naam(a["id"]) for a in c["kan_gebruiken"]) + "</small>"
             rows.append(f'<tr><td><strong>{e(c["naam"])}</strong><br><small>{e(c["maker"])}</small></td>'
                         f'<td>{e(c["versie"]) or "-"}</td><td>{biedt}</td><td>{gebruikt}</td>'
                         f'<td>{e(c["licentie"])}</td><td class="num">{gb(c["geheugen_mb"]) if st["aan"] else "-"}</td>'
@@ -415,7 +465,7 @@ def render_functies(stacks):
         if f["wie"] != groep:
             groep = f["wie"]
             rows.append(f'<tr class="groep"><th colspan="{2 + len(STACK_KOLOMMEN)}">{e(groep)}</th></tr>')
-        apis = ", ".join(f'{e(APIS[a][0])}{" " + e(ver[a]) if ver.get(a) else ""}' for a in f["apis"]) or "-"
+        apis = ", ".join(api_naam(a, ver.get(a)) for a in f["apis"]) or "-"
         cells = []
         for k in STACK_KOLOMMEN:
             comp, status = f[k["id"]]

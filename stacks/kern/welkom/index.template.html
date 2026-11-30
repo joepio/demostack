@@ -156,6 +156,7 @@ body[data-off~="gzac"] tr[data-profile="gzac"] td:last-child::after, body[data-o
 .samenstellen .optie[aria-pressed="true"] { border: 2px solid var(--accent); background: var(--accent-soft); padding: 5px 9px; }
 .samenstellen .dim .optie[aria-pressed="false"] { opacity: .45; }
 .samenstellen .optie .uit { color: var(--soon); }
+.samenstellen .lab { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
 .samenstellen .geen { color: var(--muted); font-size: 14px; font-style: italic; }
 .samenstellen .koppelingen { margin-top: 20px; }
 .samenstellen .koppelingen li { list-style: none; display: grid; grid-template-columns: 22px 1fr; gap: 4px 8px; padding: 6px 0; }
@@ -350,6 +351,7 @@ footer { color: var(--muted); font-size: 14px; padding: 40px 0 48px; }
         <a class="btn" data-profile="openproduct" href="https://producten.__BASE__/producten/api/v1/schema/">Open Product <small>Producten API</small></a>
         <a class="btn" data-shot="ontwikkelaar-notificaties.jpg" href="https://notificaties.__BASE__/oidc/authenticate/?next=/admin/datamodel/notificatie/">Open Notificaties <small>berichtenverkeer</small></a>
         <a class="btn" data-shot="ontwikkelaar-mailpit.jpg" href="https://mail.__BASE__/">Mailpit <small>uitgaande mail</small></a>
+        <a class="btn" href="https://vng-api-lab.netlify.app/">VNG API Lab <small>specificaties, patronen en MijnServices</small></a>
       </div>
       </div>
     </section>
@@ -379,15 +381,15 @@ footer { color: var(--muted); font-size: 14px; padding: 40px 0 48px; }
   </div>
 
   <h2>Stacks samenstellen</h2>
-  <p class="sub">Per functie staan de onderdelen die elkaar kunnen vervangen naast elkaar. Kies een voorbeeldstack of stel zelf een combinatie samen door onderdelen aan te klikken. Daaronder staat per koppeling wat in deze DemoStack is vastgesteld; wat hier niet is geprobeerd, staat als niet getest, ook als de leverancier zegt dat het kan.</p>
+  <p class="sub">Per functie staan de onderdelen die elkaar kunnen vervangen naast elkaar. Kies een voorbeeldstack of stel zelf een combinatie samen door onderdelen aan te klikken. Daaronder staat per koppeling wat in deze DemoStack is vastgesteld; wat hier niet is geprobeerd, staat als niet getest, ook als de leverancier zegt dat het kan. Onder elke functie staan de API's in het VNG API Lab die erbij horen.</p>
 __SAMENSTELLEN__
 
   <h2>Stacks vergelijken per functie</h2>
-  <p class="sub">Een stack is een combinatie van onderdelen die samen alle flows van een gemeente dekt. Hieronder per functie welk onderdeel het doet in elke stack, en welke standaard-API's daarbij horen (versies live uit de OpenAPI-specificaties). De registers delen beide stacks; ze verschillen vooral in de werkplekken.</p>
+  <p class="sub">Een stack is een combinatie van onderdelen die samen alle flows van een gemeente dekt. Hieronder per functie welk onderdeel het doet in elke stack, en welke standaard-API's daarbij horen (versies live uit de OpenAPI-specificaties). De registers delen beide stacks; ze verschillen vooral in de werkplekken. Klik op een API voor de specificatie in het <a href="https://vng-api-lab.netlify.app/">VNG API Lab</a>.</p>
 __FUNCTIES__
 
   <h2>Details per onderdeel</h2>
-  <p class="sub">Per laag: welke API's elk onderdeel biedt en gebruikt, versie, licentie, en geheugen en schijfruimte (live gemeten op deze server). Werkplekken die uit staan kosten geen geheugen.</p>
+  <p class="sub">Per laag: welke API's elk onderdeel biedt en gebruikt, versie, licentie, en geheugen en schijfruimte (live gemeten op deze server). Werkplekken die uit staan kosten geen geheugen. Een API-naam met link gaat naar de specificatie in het <a href="https://vng-api-lab.netlify.app/">VNG API Lab</a>.</p>
 __STACKS__
 
   <h2>Inloggen en testgegevens</h2>
@@ -540,7 +542,8 @@ try {
     D.rollen.forEach(r => {
       if (r.wie !== groep) { groep = r.wie; h += `<div class="groep">${e(groep)}</div>`; }
       const gekozen = kies[r.id];
-      h += `<div class="rij${leeg ? "" : " dim"}"><div><strong>${e(r.naam)}</strong></div><div class="opties">` + r.opties.map(o =>
+      const lab = (r.lab || []).length ? '<small class="lab">API Lab: ' + r.lab.map(l => `<a href="${e(l.url)}">${e(l.naam)}</a>`).join(", ") + "</small>" : "";
+      h += `<div class="rij${leeg ? "" : " dim"}"><div><strong>${e(r.naam)}</strong>${lab}</div><div class="opties">` + r.opties.map(o =>
         `<button type="button" class="optie" data-rol="${r.id}" data-optie="${o.id}" aria-pressed="${gekozen === o.id}">${e(o.naam)}` +
         `<small>${e(o.maker)}${draait(o) ? "" : ' · <span class="uit">staat hier uit</span>'}</small></button>`).join("") +
         (!leeg && !gekozen ? '<span class="geen">geen in deze combinatie</span>' : "") + "</div></div>";
