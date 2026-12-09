@@ -18,6 +18,11 @@ jobs:
         with:
           persist-credentials: false
       - run: ./scripts/setup.sh
+      - name: Controleer dat de interactieve meldpagina rendert
+        run: |
+          google-chrome --headless --disable-gpu --disable-dev-shm-usage --virtual-time-budget=12000 \
+            --dump-dom http://127.0.0.1:18780/incident/beschrijf > "$RUNNER_TEMP/signalen-dom.html"
+          grep -q 'data-testid="description-input"' "$RUNNER_TEMP/signalen-dom.html"
       - run: python3 scripts/smoke.py
       - name: Herstart zonder dataverlies
         run: |
