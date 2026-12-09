@@ -87,10 +87,13 @@ services:
 
   api:
     <<: *app
+    environment:
+      <<: *env
+      DJANGO_SETTINGS_MODULE: demo_settings
     depends_on:
       init: {condition: service_completed_successfully}
     command: [uwsgi, --master, "--http=:8000", "--module=signals.wsgi:application", "--buffer-size=8192", "--static-map=/signals/static=/app/static", --die-on-term, --lazy-apps]
-    volumes: [media:/app/media]
+    volumes: [media:/app/media, ./demo_settings.py:/app/demo_settings.py:ro]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/status/health',timeout=3).read()"]
       interval: 5s
