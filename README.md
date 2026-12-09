@@ -18,6 +18,7 @@ Bedoeld om de componenten en standaarden te laten zien, te analyseren en (later)
 | Stack | Inhoud | Map |
 | --- | --- | --- |
 | kern | Open Formulieren, Open Zaak, OneGround, Open Klant, Open VTB, Open Product, Objecten, Objecttypen, Open Notificaties, KISS, ZAC, GZAC, Open Inwoner, NL Portal, MijnOverheid-demo, IKO, ZaakChat (met Keycloak, Elasticsearch, BRP-mock), Mailpit | [`stacks/kern`](stacks/kern) |
+| Signalen (lokaal) | Meldingen openbare ruimte: fictieve intake, ontvangst en afgeschermde medewerkerslijst | [`stacks/signalen`](stacks/signalen) |
 
 Gepland: compliance-tests tegen de API-specificaties (ZGW, Klantinteracties, Objecten) met een rapport per component en versie.
 
