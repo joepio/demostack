@@ -1,7 +1,7 @@
 # Draaiboek MijnGesprekken-demo
 
 ## Inloggen
-- Regie, medewerkerconsole en Gesprekken API (inlogvenster van de browser); het filmpje is openbaar: `demo` / CONSOLE_PASSWORD (.env)
+- Regie, medewerkerconsole en Gesprekken API: de gewone DemoStack-login via Keycloak (bv. `demo` of klik-login `kcc`); al ingelogd bij KISS e.d. is genoeg. Het filmpje is openbaar.
 - Suzanne (inwoner): Log in met DigiD, "Met burgerservicenummer.", BSN `999993653`, geen wachtwoord
 - Open Klant beheer: `admin` / ADMIN_PASSWORD (.env)
 - Open Inwoner beheer (/admin/): `admin@demogemeente.local` / ADMIN_PASSWORD (.env)
@@ -10,7 +10,7 @@
 
 | # | Doen | Link | Software die je ziet |
 |---|---|---|---|
-| 1 | Open de regiepagina, log in met demo / CONSOLE_PASSWORD | https://gesprekken.demostack.nl/regie/ | Regiepagina (demo). Links Open Inwoner, rechts medewerkerconsole |
+| 1 | Open de regiepagina (log zo nodig in via Keycloak) | https://gesprekken.demostack.nl/regie/ | Regiepagina (demo). Links Open Inwoner, rechts medewerkerconsole |
 | 2 | Links: "Log in met DigiD", "Met burgerservicenummer.", 999993653, Inloggen | (los: https://gesprekken-inwoner.demostack.nl/digid/login/?next=/cases/1/a444cd2c-dbf1-4635-8566-12c202daebc8/status/) | Open Inwoner (Maykin, fork) met DigiD-mock |
 | 3 | Zaak "Losliggende stoeptegel: Dorpsstraat 12" (ZAAK-2026-0000000001, in Mijn aanvragen de derde): scrol naar "Mijn gesprekken", klik "Nieuw gesprek" | https://gesprekken-inwoner.demostack.nl/cases/1/a444cd2c-dbf1-4635-8566-12c202daebc8/status/ | Open Inwoner; zaak en status uit Open Zaak (Maykin) |
 | 4 | Onderwerp: *Wanneer wordt de stoeptegel gerepareerd?* | zelfde pagina | Open Inwoner |

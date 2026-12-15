@@ -43,12 +43,16 @@ REPLY = 'Fijn, dank u wel! Ik laat het mijn buurvrouw weten.'
 with sync_playwright() as pw:
     b = pw.chromium.launch()
     ctx = b.new_context(viewport={'width': W, 'height': H}, record_video_dir='video', record_video_size={'width': W, 'height': H},
-                        http_credentials={'username': 'demo', 'password': CP}, locale='nl-NL')
+                        locale='nl-NL')
     ctx.add_init_script(OVERLAY)
     ctx.on('page', lambda pg: None)
     p = ctx.new_page()
     p.on('dialog', lambda d: d.accept())
-    p.goto(REGIE); p.wait_for_timeout(1500)
+    p.goto(REGIE)
+    # Inloggen via de Keycloak van DemoStack (CP = wachtwoord van het account 'demo')
+    if 'keycloak.' in p.url:
+        p.fill('#username', 'demo'); p.fill('#password', CP); p.click('#kc-login'); p.wait_for_url(REGIE + '*')
+    p.wait_for_timeout(1500)
     cap(p, 'MijnGesprekken: één gesprek bij de zaak, voor inwoner en gemeente<br><span style="font-weight:400;font-size:22px">Regiepagina (ingelogd als <b>demo</b>): links de inwoner, rechts de medewerker</span>', 4)
     oip = p.frame_locator('iframe[title="Open Inwoner"]'); mw = p.frame_locator('iframe[title="Medewerker"]')
     # Inloggen DigiD

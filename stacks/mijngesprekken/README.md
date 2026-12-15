@@ -17,10 +17,10 @@ Specificatie: VNG-Realisatie/VNG-API-Lab#47 (MijnGesprekken next).
 
 ## Opbouw
 
-- `docker-compose.yml`: Postgres, Redis, moto (S3), demo-app, Gesprekken API, Open Klant (met nginx ervoor, uWSGI leest geen chunked bodies), Open Inwoner en de eventvolger van Open Inwoner (`volg_gesprekken_events`).
+- `docker-compose.yml`: `mg-sso` (inloggen via Keycloak), Postgres, Redis, moto (S3), demo-app, Gesprekken API, Open Klant (met nginx ervoor, uWSGI leest geen chunked bodies), Open Inwoner en de eventvolger van Open Inwoner (`volg_gesprekken_events`).
 - `app/`: token- en autorisatiestub voor de Gesprekken API (`/idp`, `/ac`, alleen intern), de medewerkerconsole en de regiepagina.
 - `seed/`: inrichting. `openklant.py` (beheerder, token, actoren), `oip.yaml.example` (setup_configuration van Open Inwoner, vul de placeholders), `oip_inrichting.py`, `oip_menu.py` (Mijn profiel en Mijn aanvragen onder de homepage, anders niet in het menu), `oip_home.py` (welkomsttekst).
-- `caddy/Caddyfile.example`: de Caddy-blokken, met placeholders voor de bcrypt-hash en het Swagger-token.
+- `caddy/Caddyfile.example`: de Caddy-blokken, met een placeholder voor het Swagger-token. Inloggen gaat via `mg-sso` (oauth2-proxy tegen de Keycloak van de kern-stack, Caddy `forward_auth`).
 - `reset.sh`: maakt gesprekken, events en klantcontacten leeg; inrichting en Suzanne blijven.
 - `video/film.py`: neemt het klikpad op met Playwright.
 
@@ -36,11 +36,13 @@ Specificatie: VNG-Realisatie/VNG-API-Lab#47 (MijnGesprekken next).
 3. `docker compose up -d`, daarna de seeds:
    `docker compose exec -T mg-openklant python src/manage.py shell < seed/openklant.py`, Open Inwoner `setup_configuration` met de ingevulde `oip.yaml`, dan
    `docker compose exec -T mg-oip python src/manage.py shell < seed/oip_inrichting.py` (en zo ook `oip_menu.py` en `oip_home.py`).
-4. Caddy-blokken uit `caddy/Caddyfile.example` toevoegen (hash met `caddy hash-password`), `systemctl reload caddy`.
+4. Keycloak-client `gesprekken` aanmaken in de realm van de kern-stack: `seed/keycloak_gesprekken.py` (gebruik staat bovenin het script). Daarna `docker compose up -d mg-sso`.
+5. Caddy-blokken uit `caddy/Caddyfile.example` toevoegen, `systemctl reload caddy`.
 
 ## Inloggen
 
-- Regie, medewerker en API: `demo` / `CONSOLE_PASSWORD`. Het filmpje is openbaar.
+- Regie, medewerker en API: via de Keycloak van DemoStack, dezelfde login als KISS en de andere apps (`demo`, `kcc` en de andere accounts, ook met klik-login). Wie al ingelogd is, komt er direct in. Het filmpje is openbaar.
+- Gesprekken API vanuit een script: stuur een Keycloak-token van de client `gesprekken` mee als `Authorization: Bearer ...`.
 - Inwoner: nep-DigiD van Open Inwoner, BSN 999993653 (Suzanne Moulin).
 - Open Klant beheer: `admin` / `ADMIN_PASSWORD`. Open Inwoner beheer: `admin@demogemeente.local` / `ADMIN_PASSWORD`.
 
