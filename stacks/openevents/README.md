@@ -8,6 +8,8 @@ Een eventregister naast de kern-stack: [joepio/openevents](https://github.com/jo
 | https://events.demostack.nl/mijn/zaken, https://events.demostack.nl/mijn/taken | MijnZaken en MijnTaken (lab `next`) voor de MijnOverheid-demo: zet ze in de API-inspector van mijnoverheid.chat, met een dev-token zoals `dev:https://id.example.nl/jan\|rol=inwoner` |
 | https://events.demostack.nl/profiles/nl.vng.zgw.zaken/openapi.json | OpenAPI van de zaakspiegel, gegenereerd uit het profiel |
 
+Zie ook de [lokale briefproef](briefproef/README.md) voor een bewerkbare uitnodiging vanuit de Werkplek. Deze proef staat los van de gedeelde installatie.
+
 ## Wat er in staat
 
 - **Zaakspiegel uit Open Zaak.** OpenEvents abonneert zich zelf bij Open Notificaties op kanaal `zaken`. Elke notificatie wordt een event (`nl.vng.zgw.zaken.status.create` enz.), de stand van de zaak volgt daaruit. Profiel: `examples/profiles/zgw-zaken.json`.
