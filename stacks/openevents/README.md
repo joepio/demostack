@@ -50,6 +50,19 @@ Persona's zijn alleen om te bekijken: kies rechtsboven een persona ("Bekijk als"
 
 Wil je dat wat bezoekers schrijven niet blijft staan: `cp cron/demostack-openevents /etc/cron.d/` maakt OpenEvents elke nacht om 04:30 leeg (`reset.sh`).
 
+## Nieuwe versie uitrollen
+
+```sh
+cd /srv/demogemeente/demostack && git pull --ff-only
+stacks/openevents/uitrollen.sh            # nieuwste main; of met een commit erachter
+```
+
+Het script bouwt eerst (de oude versie blijft draaien), vraagt zo nodig om de DSN van Sentry, maakt OpenEvents leeg en controleert daarna of alles antwoordt. Start de nieuwe versie niet, dan zet het de vorige terug.
+
+## Fouten en feedback
+
+Met `OE_SENTRY_DSN` in `.env` gaan fouten en feedback naar Sentry en staat in elk scherm een knop Feedback. Wat er wel en niet meegaat staat in `docs/beheer.md` van OpenEvents: nooit iets uit een zaak. De DSN hoort niet in deze openbare repo.
+
 ## Leegmaken en weghalen
 
 - `./reset.sh` maakt OpenEvents leeg en laat de simulator opnieuw beginnen.
