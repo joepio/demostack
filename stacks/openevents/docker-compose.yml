@@ -11,10 +11,8 @@ x-common: &common
 services:
   oe-server:
     <<: *common
-    build:
-      context: ./src/openevents
-      args: { RELEASE: "${OE_COMMIT:-}" }
-    image: oedemo/openevents:${OE_COMMIT:-main}
+    build: ./src/openevents   # alleen zonder OE_IMAGE; bouwen vraagt ongeveer 3 GB geheugen
+    image: ${OE_IMAGE:-oedemo/openevents:main}
     mem_limit: 256m
     environment:
       OPENEVENTS_DEV_AUTH: "read"            # persona's alleen om te bekijken; schrijven vraagt een login
@@ -49,7 +47,7 @@ services:
   # Doorlopende stroom van meldingen, vergunningaanvragen en gesprekken (Demodam).
   oe-sim:
     <<: *common
-    image: oedemo/openevents:${OE_COMMIT:-main}
+    image: ${OE_IMAGE:-oedemo/openevents:main}
     mem_limit: 64m
     depends_on: [ oe-server ]
     environment:

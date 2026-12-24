@@ -54,10 +54,10 @@ Wil je dat wat bezoekers schrijven niet blijft staan: `cp cron/demostack-openeve
 
 ```sh
 cd /srv/demogemeente/demostack && git pull --ff-only
-stacks/openevents/uitrollen.sh            # nieuwste main; of met een commit erachter
+stacks/openevents/uitrollen.sh 4283977    # de commit van OpenEvents, zeven tekens
 ```
 
-Het script bouwt eerst (de oude versie blijft draaien), vraagt zo nodig om de DSN van Sentry, maakt OpenEvents leeg en controleert daarna of alles antwoordt. Start de nieuwe versie niet, dan zet het de vorige terug.
+De image komt van GitHub: start daar eerst de workflow [image](https://github.com/joepio/openevents/actions/workflows/image.yml). Het script haalt hem op (de oude versie blijft draaien), vraagt zo nodig om de DSN van Sentry, maakt OpenEvents leeg en controleert daarna of alles antwoordt. Start de nieuwe versie niet, dan zet het de vorige terug.
 
 ## Fouten en feedback
 
