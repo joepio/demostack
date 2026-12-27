@@ -13,12 +13,13 @@ services:
     <<: *common
     build: ./src/openevents   # alleen zonder OE_IMAGE; bouwen vraagt ongeveer 3 GB geheugen
     image: ${OE_IMAGE:-oedemo/openevents:main}
-    mem_limit: 256m
+    mem_limit: 512m
     environment:
       OPENEVENTS_DEV_AUTH: "read"            # persona's alleen om te bekijken; schrijven vraagt een login
       OPENEVENTS_JWT_SECRET: ${OE_JWT_SECRET:?zie .env}   # gedeeld met oe-sim, die zijn eigen tokens tekent
       OPENEVENTS_ADMINS: ""                  # niemand mag profielen wijzigen via de API
       OPENEVENTS_PROFILES: /profiles
+      OPENEVENTS_MODULES: /modules   # domeinmodules (in de image); zonder werken /werkplek en /formulieren niet
       OPENEVENTS_OIDC_ISSUER: https://keycloak.${D}/realms/demogemeente
       OPENEVENTS_ACTOR_CLAIM: preferred_username
       OPENEVENTS_ACTOR_PREFIX: https://id.example.nl/   # zelfde ids als in de demodata
@@ -52,7 +53,7 @@ services:
     depends_on: [ oe-server ]
     environment:
       OPENEVENTS_JWT_SECRET: ${OE_JWT_SECRET:?zie .env}
-    entrypoint: [ "sh", "-c", "sleep 5; openevents-sim --base http://oe-server:8080 --backfill 40 --rate 0.2 --active 6" ]
+    entrypoint: [ "sh", "-c", "sleep 15; openevents-sim --base http://oe-server:8080 --demozaken --backfill 40 --rate 0.2 --active 6" ]
 
 volumes:
   data:

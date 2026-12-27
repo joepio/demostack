@@ -43,8 +43,9 @@ if ! gezond; then
   exit 1
 fi
 
-for pad in ui mijnoverheid werkplek feedback.js; do
+for pad in ui mijnoverheid formulieren werkplek feedback.js; do
   curl -fsS -m 10 -o /dev/null "http://127.0.0.1:8150/$pad" && echo "ok  /$pad"
 done
+curl -fsS -H 'Accept: text/html' http://127.0.0.1:8150/ | grep -q 'href="/werkplek"' && echo "ok  startpagina, modules aan" || echo "--  startpagina zonder werkplek: modules uit"
 if curl -fsS http://127.0.0.1:8150/ui/config | grep -q '"feedback":{'; then echo "ok  feedbackknop en Sentry aan"; else echo "--  feedbackknop en Sentry uit (OE_SENTRY_DSN is leeg)"; fi
 echo "$image draait"
