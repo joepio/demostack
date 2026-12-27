@@ -129,12 +129,12 @@ body[data-off~="gzac"] .btn[data-profile="gzac"], body[data-off~="zac"] .btn[dat
 body[data-off~="oip"] .btn[data-profile="oip"], body[data-off~="nlportal"] .btn[data-profile="nlportal"],
 body[data-off~="mijnoverheid"] .btn[data-profile="mijnoverheid"], body[data-off~="iko"] .btn[data-profile="iko"],
 body[data-off~="zaakchat"] .btn[data-profile="zaakchat"], body[data-off~="oneground"] .btn[data-profile="oneground"],
-body[data-off~="openvtb"] .btn[data-profile="openvtb"],
+body[data-off~="openvtb"] .btn[data-profile="openvtb"], body[data-off~="openevents"] .btn[data-profile="openevents"],
 body[data-off~="openproduct"] .btn[data-profile="openproduct"] { opacity: .45; pointer-events: none; }
 body[data-off~="gzac"] .btn[data-profile="gzac"] small::after, body[data-off~="zac"] .btn[data-profile="zac"] small::after,
 body[data-off~="oip"] .btn[data-profile="oip"] small::after, body[data-off~="nlportal"] .btn[data-profile="nlportal"] small::after,
 body[data-off~="mijnoverheid"] .btn[data-profile="mijnoverheid"] small::after, body[data-off~="iko"] .btn[data-profile="iko"] small::after,
-body[data-off~="zaakchat"] .btn[data-profile="zaakchat"] small::after { content: " (staat uit)"; }
+body[data-off~="zaakchat"] .btn[data-profile="zaakchat"] small::after, body[data-off~="openevents"] .btn[data-profile="openevents"] small::after { content: " (staat uit)"; }
 body[data-off~="kcc"] tr[data-profile="kcc"] .state, body[data-off~="gzac"] tr[data-profile="gzac"] .state, body[data-off~="zac"] tr[data-profile="zac"] .state { visibility: hidden; }
 body[data-off~="kcc"] tr[data-profile="kcc"] td:last-child::after,
 body[data-off~="gzac"] tr[data-profile="gzac"] td:last-child::after, body[data-off~="zac"] tr[data-profile="zac"] td:last-child::after { content: "Staat nu uit"; font-size: 13px; font-weight: 600; white-space: nowrap;
@@ -256,6 +256,7 @@ footer { color: var(--muted); font-size: 14px; padding: 40px 0 48px; }
         <a class="btn" data-profile="nlportal" data-shot="inwoner-nlportal.jpg" href="https://portaal.__BASE__/">NL Portal <small>Ritense / GZAC-stack</small></a>
         <a class="btn" data-profile="mijnoverheid" data-shot="inwoner-mo-2.jpg" href="https://mijnoverheid.__BASE__/">MijnOverheid-demo <small>VNG API Lab</small></a>
         <a class="btn" data-profile="zaakchat" data-shot="inwoner-zaakchat.jpg" href="https://zaakchat.__BASE__/koppeling/login">ZaakChat <small>chatten over je zaak</small></a>
+        <a class="btn" data-profile="openevents" href="https://events.__BASE__/mijnoverheid">Mijn Demodam <small>OpenEvents</small></a>
       </div>
       </div>
     </section>
@@ -351,6 +352,7 @@ footer { color: var(--muted); font-size: 14px; padding: 40px 0 48px; }
         <a class="btn" data-profile="openproduct" href="https://producten.__BASE__/producten/api/v1/schema/">Open Product <small>Producten API</small></a>
         <a class="btn" data-shot="ontwikkelaar-notificaties.jpg" href="https://notificaties.__BASE__/oidc/authenticate/?next=/admin/datamodel/notificatie/">Open Notificaties <small>berichtenverkeer</small></a>
         <a class="btn" data-shot="ontwikkelaar-mailpit.jpg" href="https://mail.__BASE__/">Mailpit <small>uitgaande mail</small></a>
+        <a class="btn" data-profile="openevents" href="https://events.__BASE__/">OpenEvents <small>alle schermen op één register</small></a>
         <a class="btn" href="https://vng-api-lab.netlify.app/">VNG API Lab <small>specificaties, patronen en MijnServices</small></a>
       </div>
       </div>

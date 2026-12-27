@@ -11,6 +11,7 @@ else
 fi
 ACTIVE=",${COMPOSE_PROFILES:-},"; OFF=""
 for p in kcc gzac zac oip nlportal mijnoverheid iko zaakchat oneground openvtb openproduct; do case "$ACTIVE" in *",$p,"*) ;; *) OFF="$OFF $p";; esac; done
+[ -f ../../openevents/.env ] || OFF="$OFF openevents"   # eigen stack, geen profiel van de kern
 sed -e "s#__OFF__#${OFF# }#" -e "s#__BASE__#$BASE_DOMAIN#g" -e "s#__KISS_LINK__#$LINK#" -e "s#__KISS_STATE__#$STATE#" -e "s#__KISS_VERSION__#$VER#" \
   "${TEMPLATE:-index.template.html}" > "public/${OUT:-index.html}"
 # Voor de inlogstatus op de welkomstpagina (keycloak-js check-sso)
