@@ -4,6 +4,10 @@ Een eventregister naast de kern-stack: [joepio/openevents](https://github.com/jo
 
 | Adres | Wat |
 |---|---|
+| https://events.demostack.nl/ | Startpagina met de schermen die hier werken; boven elk scherm staat een balk naar de andere. De welkomstpagina van DemoStack linkt hierheen |
+| https://events.demostack.nl/mijnoverheid | Mijn Demodam: het portaal van de inwoner |
+| https://events.demostack.nl/formulieren | Formulieren: iets aanvragen of melden als inwoner |
+| https://events.demostack.nl/werkplek | Werkplek: zaken en taken van de medewerker |
 | https://events.demostack.nl/ui | Beheer-UI: stand, events (live), query, schrijven; "Bekijk als" met persona's |
 | https://events.demostack.nl/mijn/zaken, https://events.demostack.nl/mijn/taken | MijnZaken en MijnTaken (lab `next`) voor de MijnOverheid-demo: zet ze in de API-inspector van mijnoverheid.chat, met een dev-token zoals `dev:https://id.example.nl/jan\|rol=inwoner` |
 | https://events.demostack.nl/profiles/nl.vng.zgw.zaken/openapi.json | OpenAPI van de zaakspiegel, gegenereerd uit het profiel |
@@ -12,6 +16,7 @@ Een eventregister naast de kern-stack: [joepio/openevents](https://github.com/jo
 
 - **Zaakspiegel uit Open Zaak.** OpenEvents abonneert zich zelf bij Open Notificaties op kanaal `zaken`. Elke notificatie wordt een event (`nl.vng.zgw.zaken.status.create` enz.), de stand van de zaak volgt daaruit. Profiel: `examples/profiles/zgw-zaken.json`.
 - **Gesimuleerde stroom** (`oe-sim`): meldingen openbare ruimte, aanvragen omgevingsvergunning en gesprekken in Demodam, met 30 dagen historie.
+- **Demozaken voor de werkplek** (`oe-sim --demozaken`): Wmo, bezwaar, meldingen, omgevingsvergunning en Woo op de domeinmodules (`OPENEVENTS_MODULES`). Testpersonen kunnen in de werkplek alleen meekijken; er is nog geen medewerkerslogin.
 
 ## Wat er in de andere applicaties nodig was
 
