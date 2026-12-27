@@ -3,6 +3,7 @@
 # Haalt eerst de image van GitHub (workflow "image" in joepio/openevents), zodat de oude versie
 # tot het laatst draait. Maakt daarna OpenEvents leeg (demodata mag altijd weg). Antwoordt de
 # nieuwe versie niet, dan komt de vorige terug.
+# Andere Sentry: OE_SENTRY_DSN=<dsn> uitrollen.sh <commit> zet de DSN in .env en rolt uit.
 set -euo pipefail
 cd "$(dirname "$0")"
 [ -f .env ] || { echo "Geen .env: zie README, Opzetten"; exit 1; }
@@ -13,14 +14,22 @@ zet() { # naam waarde: vervangt of voegt toe in .env, zonder de waarde te tonen
 }
 lees() { sed -n "s/^$1=//p" .env | tail -1; }
 
-if ! grep -q '^OE_SENTRY_DSN=' .env && [ -t 0 ]; then
-  read -rp "DSN van Sentry (leeg = geen Sentry en geen feedbackknop): " dsn
-  zet OE_SENTRY_DSN "$dsn"
-fi
-
 [[ ${1:-} =~ ^[0-9a-f]{7}$ ]] || { echo "Gebruik: uitrollen.sh <commit van OpenEvents, zeven tekens>"; exit 1; }
+
+dsn=${OE_SENTRY_DSN-$(lees OE_SENTRY_DSN)}
+if [ -z "${OE_SENTRY_DSN+x}" ] && ! grep -q '^OE_SENTRY_DSN=' .env && [ -t 0 ]; then
+  read -rp "DSN van Sentry (leeg = geen Sentry en geen feedbackknop): " dsn
+fi
+# Fouten en feedback van DemoStack horen in de EU. Stopt voordat er iets verandert.
+if [[ $dsn == *.us.sentry.io/* ]]; then
+  echo "De DSN van Sentry wijst naar de VS. Neem die van het EU-project (Sentry, project openevents, Client Keys):"
+  echo "  OE_SENTRY_DSN=<dsn> $0 $1"
+  exit 1
+fi
 image=ghcr.io/joepio/openevents:$1
 docker pull -q "$image"
+unset OE_SENTRY_DSN   # anders wint de omgeving bij docker compose van .env
+zet OE_SENTRY_DSN "$dsn"
 vorige=$(lees OE_IMAGE)
 
 gezond() { for _ in $(seq 60); do curl -fsS -m 3 http://127.0.0.1:8150/health >/dev/null 2>&1 && return 0; sleep 1; done; return 1; }

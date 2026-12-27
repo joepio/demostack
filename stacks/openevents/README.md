@@ -63,6 +63,8 @@ De image komt van GitHub: start daar eerst de workflow [image](https://github.co
 
 Met `OE_SENTRY_DSN` in `.env` gaan fouten en feedback naar Sentry en staat in elk scherm een knop Feedback. Wat er wel en niet meegaat staat in `docs/beheer.md` van OpenEvents: nooit iets uit een zaak. De DSN hoort niet in deze openbare repo.
 
+De gegevens blijven in de EU: `uitrollen.sh` weigert een DSN van Sentry in de VS. Een andere DSN gaat mee met een uitrol: `OE_SENTRY_DSN=<dsn> stacks/openevents/uitrollen.sh <commit>`.
+
 ## Leegmaken en weghalen
 
 - `./reset.sh` maakt OpenEvents leeg en laat de simulator opnieuw beginnen.
