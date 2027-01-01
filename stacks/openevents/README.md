@@ -62,13 +62,13 @@ cd /srv/demogemeente/demostack && git pull --ff-only
 stacks/openevents/uitrollen.sh 4283977    # de commit van OpenEvents, zeven tekens
 ```
 
-De image komt van GitHub: start daar eerst de workflow [image](https://github.com/joepio/openevents/actions/workflows/image.yml). Het script haalt hem op (de oude versie blijft draaien), vraagt zo nodig om de DSN van Sentry, maakt OpenEvents leeg en controleert daarna of alles antwoordt. Start de nieuwe versie niet, dan zet het de vorige terug.
+De image komt van GitHub: start daar eerst de workflow [image](https://github.com/joepio/openevents/actions/workflows/image.yml). Het script haalt hem op (de oude versie blijft draaien), vraagt zo nodig om de DSN, maakt OpenEvents leeg en controleert daarna of alles antwoordt. Start de nieuwe versie niet, dan zet het de vorige terug.
 
 ## Fouten en feedback
 
-Met `OE_SENTRY_DSN` in `.env` gaan fouten en feedback naar Sentry en staat in elk scherm een knop Feedback. Wat er wel en niet meegaat staat in `docs/beheer.md` van OpenEvents: nooit iets uit een zaak. De DSN hoort niet in deze openbare repo.
+Met `OE_SENTRY_DSN` in `.env` gaan fouten en feedback naar GlitchTip en staat in elk scherm een knop Feedback. Wat er wel en niet meegaat staat in `docs/beheer.md` van OpenEvents: nooit iets uit een zaak. De DSN hoort niet in deze openbare repo.
 
-De gegevens blijven in de EU: `uitrollen.sh` weigert een DSN van Sentry in de VS. Een andere DSN gaat mee met een uitrol: `OE_SENTRY_DSN=<dsn> stacks/openevents/uitrollen.sh <commit>`.
+Ze gaan naar de GlitchTip-server van Ontola (`monitor.ontola.io`), bij Hetzner in Duitsland, en blijven daar 90 dagen. GlitchTip spreekt het protocol van Sentry, vandaar de naam van de variabele. `uitrollen.sh` weigert een DSN van sentry.io. Een andere DSN gaat mee met een uitrol: `OE_SENTRY_DSN=<dsn> stacks/openevents/uitrollen.sh <commit>`. Gebruik een versie van OpenEvents die feedback als gewone melding stuurt: van oudere versies is feedback in GlitchTip niet te zien.
 
 ## Leegmaken en weghalen
 

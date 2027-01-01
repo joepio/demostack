@@ -39,7 +39,7 @@ services:
       OPENEVENTS_OG_NOTIFICATIES_API: https://og-notificaties.${D}/api/v1
       OPENEVENTS_OG_IMPORT_ZAKEN: https://og-zaken.${D}/api/v1
       OPENEVENTS_PSEUDONYM_KEY: ${OE_PSEUDONYM_KEY:?zie .env}   # BSN wordt een pseudoniem in de spiegel
-      OPENEVENTS_SENTRY_DSN: ${OE_SENTRY_DSN:-}   # leeg = geen Sentry en geen feedbackknop
+      OPENEVENTS_SENTRY_DSN: ${OE_SENTRY_DSN:-}   # GlitchTip; leeg = geen foutmeldingen en geen feedbackknop
       OPENEVENTS_OMGEVING: demo
       RUST_LOG: info,openevents_server=debug
     volumes: [ "data:/data" ]

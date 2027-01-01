@@ -3,7 +3,7 @@
 # Haalt eerst de image van GitHub (workflow "image" in joepio/openevents), zodat de oude versie
 # tot het laatst draait. Maakt daarna OpenEvents leeg (demodata mag altijd weg). Antwoordt de
 # nieuwe versie niet, dan komt de vorige terug.
-# Andere Sentry: OE_SENTRY_DSN=<dsn> uitrollen.sh <commit> zet de DSN in .env en rolt uit.
+# Andere DSN: OE_SENTRY_DSN=<dsn> uitrollen.sh <commit> zet de DSN in .env en rolt uit.
 set -euo pipefail
 cd "$(dirname "$0")"
 [ -f .env ] || { echo "Geen .env: zie README, Opzetten"; exit 1; }
@@ -18,11 +18,11 @@ lees() { sed -n "s/^$1=//p" .env | tail -1; }
 
 dsn=${OE_SENTRY_DSN-$(lees OE_SENTRY_DSN)}
 if [ -z "${OE_SENTRY_DSN+x}" ] && ! grep -q '^OE_SENTRY_DSN=' .env && [ -t 0 ]; then
-  read -rp "DSN van Sentry (leeg = geen Sentry en geen feedbackknop): " dsn
+  read -rp "DSN van GlitchTip (leeg = geen foutmeldingen en geen feedbackknop): " dsn
 fi
-# Fouten en feedback van DemoStack horen in de EU. Stopt voordat er iets verandert.
-if [[ $dsn == *.us.sentry.io/* ]]; then
-  echo "De DSN van Sentry wijst naar de VS. Neem die van het EU-project (Sentry, project openevents, Client Keys):"
+# Fouten en feedback van DemoStack gaan naar de GlitchTip van Ontola. Stopt voordat er iets verandert.
+if [[ $dsn == *.sentry.io/* ]]; then
+  echo "De DSN wijst nog naar Sentry. Neem die van project OpenEvents op https://monitor.ontola.io:"
   echo "  OE_SENTRY_DSN=<dsn> $0 $1"
   exit 1
 fi
@@ -47,5 +47,5 @@ for pad in ui mijnoverheid formulieren werkplek feedback.js; do
   curl -fsS -m 10 -o /dev/null "http://127.0.0.1:8150/$pad" && echo "ok  /$pad"
 done
 curl -fsS -H 'Accept: text/html' http://127.0.0.1:8150/ | grep -q 'href="/werkplek"' && echo "ok  startpagina, modules aan" || echo "--  startpagina zonder werkplek: modules uit"
-if curl -fsS http://127.0.0.1:8150/ui/config | grep -q '"feedback":{'; then echo "ok  feedbackknop en Sentry aan"; else echo "--  feedbackknop en Sentry uit (OE_SENTRY_DSN is leeg)"; fi
+if curl -fsS http://127.0.0.1:8150/ui/config | grep -q '"feedback":{'; then echo "ok  foutmeldingen en feedbackknop aan"; else echo "--  foutmeldingen en feedbackknop uit (OE_SENTRY_DSN is leeg)"; fi
 echo "$image draait"
