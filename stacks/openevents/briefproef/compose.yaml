@@ -1,0 +1,56 @@
+# Apart project: geen wijziging aan de bestaande stack, diensten, accounts of netwerken.
+name: demostack-briefproef
+x-limits: &limits
+  cap_drop: [ALL]
+  read_only: true
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 64
+  cpus: 1.0
+  mem_limit: 256m
+  networks: [briefnet]
+services:
+  renderer:
+    <<: *limits
+    build: ${OE_SRC:-../src/openevents}/werkplek/renderer
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+  fixture:
+    <<: *limits
+    build: .
+    user: "65534:65534"
+    volumes:
+      - bewijs:/bewijs
+    environment:
+      PROEF_ROOT: http://fixture:8212
+      PROEF_DIR: /bewijs
+      PROEF_WEIGER_EERSTE: "1"
+      PROEF_WEIGER_OPSLAG: ${PROEF_WEIGER_OPSLAG:-0}
+  werkplek:
+    <<: *limits
+    build: ${OE_SRC:-../src/openevents}
+    mem_limit: 1g
+    pids_limit: 256
+    depends_on: [fixture, renderer]
+    ports: ["127.0.0.1:18151:8080"]
+    networks: [briefnet, lokaal]
+    volumes: [ "werkplek:/data" ]
+    environment:
+      OPENEVENTS_DEV_AUTH: "true"
+      OPENEVENTS_ADMINS: ""
+      OPENEVENTS_MODULES: /modules
+      OPENEVENTS_WERKPLEK_JS: /werkplek/dist/werkplek.js
+      OE_BRIEF_SUBJECT: urn:demo:bezwaar:1
+      OE_BRIEF_RENDERER: http://renderer:8211/render
+      OE_BRIEF_SIMULATOR: http://fixture:8212/simuleer
+      OE_BRIEF_DOCUMENTEN: http://fixture:8212/documenten/api/v1/enkelvoudiginformatieobjecten
+      OE_BRIEF_IOT: http://fixture:8212/catalogi/api/v1/informatieobjecttypen/00000000-0000-4000-8000-000000000003
+      OE_BRIEF_CLIENT: lokale-briefproef
+      OE_BRIEF_SECRET: alleen-voor-de-contractsimulator
+      OE_BRIEF_RSIN: "000000000"
+
+networks:
+  briefnet:
+    internal: true
+  lokaal: {}
+volumes:
+  werkplek: {}
+  bewijs: {}
