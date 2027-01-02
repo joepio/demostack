@@ -1,0 +1,43 @@
+{
+  "apiBaseUrl": "http://127.0.0.1:18780",
+  "frontPageAlert": {
+    "text": "Lokale DemoStack. Gebruik alleen fictieve meldingen. Er wordt niets naar een gemeente gestuurd."
+  },
+  "language": {
+    "title": "Signalen DemoStack",
+    "siteTitle": "Signalen DemoStack",
+    "shortTitle": "Signalen DemoStack",
+    "smallHeaderTitle": "Signalen DemoStack",
+    "helpText": "Alleen voor dit lokale oefendossier.",
+    "helpTextHeader": "DemoStack-testomgeving",
+    "mapDescription": "Zoek op Demoplein 1 in de fictieve gemeentekaart.",
+    "phoneNumber": "",
+    "urgentContactInfo": "Dit is geen echt meldpunt.",
+    "siteAddress": "127.0.0.1:18780"
+  },
+  "links": {
+    "home": "http://127.0.0.1:18780",
+    "help": "http://127.0.0.1:18780",
+    "privacy": "http://127.0.0.1:18780"
+  },
+  "map": {
+    "pdok": {
+      "suggest": "http://127.0.0.1:18780/demo/address",
+      "reverse": "http://127.0.0.1:18780/demo/address"
+    },
+    "tiles": {
+      "args": [
+        "http://127.0.0.1:18780/demo/tile/{z}/{x}/{y}.svg"
+      ],
+      "options": {
+        "attribution": "DemoStack · fictieve kaart"
+      }
+    },
+    "layers": {
+      "containers": "http://127.0.0.1:18780/demo/no-assets"
+    }
+  },
+  "oidc": {
+    "authEndpoint": "http://127.0.0.1:18780/demo/no-sso"
+  }
+}

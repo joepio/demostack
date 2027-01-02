@@ -1,0 +1,19 @@
+{
+  "response": {
+    "numFound": 1,
+    "start": 0,
+    "docs": [
+      {
+        "id": "demo-1",
+        "type": "adres",
+        "straatnaam": "Demoplein",
+        "huis_nlt": "1",
+        "huisnummer": 1,
+        "postcode": "1000ZZ",
+        "woonplaatsnaam": "Demostad",
+        "weergavenaam": "Demoplein 1, 1000ZZ Demostad",
+        "centroide_ll": "POINT(4.89329 52.37311)"
+      }
+    ]
+  }
+}
